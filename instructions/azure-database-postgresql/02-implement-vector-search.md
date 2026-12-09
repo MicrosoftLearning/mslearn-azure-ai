@@ -60,6 +60,18 @@ In this section you download the project starter files and use a script to deplo
 
 1. In the menu bar select **Terminal > New Terminal** to open a terminal window in VS Code.
 
+1. Run the following command to check your Azure CLI version. The deployment script uses PostgreSQL firewall command arguments introduced in version **2.87.0**. Check the **azure-cli** value in the output.
+
+    ```
+    az version
+    ```
+
+1. Run the following command to upgrade Azure CLI **only if your version is earlier than 2.87.0**. When the upgrade finishes, repeat the version check and confirm you have **2.87.0** or later before signing in.
+
+    ```
+    az upgrade
+    ```
+
 1. Run the following command to login to your Azure account. Answer the prompts to select your Azure account and subscription for the exercise.
 
     ```
