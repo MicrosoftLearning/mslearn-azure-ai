@@ -61,6 +61,18 @@ In this section you download the project starter files and use a script to deplo
 
     >**Tip:** This entire exercise is performed in the terminal. Maximize the panel size to make it easier to view the results of the commands.
 
+1. Run the following command to check your Azure CLI version. The deployment script uses PostgreSQL firewall command arguments introduced in version **2.87.0**. Check the **azure-cli** value in the output.
+
+    ```
+    az version
+    ```
+
+1. Run the following command to upgrade Azure CLI **only if your version is earlier than 2.87.0**. When the upgrade finishes, repeat the version check and confirm you have **2.87.0** or later before signing in.
+
+    ```
+    az upgrade
+    ```
+
 1. Run the following command to log in to your Azure account. Answer the prompts to select your Azure account and subscription for the exercise.
 
     ```

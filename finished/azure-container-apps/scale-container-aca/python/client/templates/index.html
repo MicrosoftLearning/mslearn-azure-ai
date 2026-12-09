@@ -21,7 +21,7 @@
             <div class="kv"><span class="k">CONTAINER_APP_NAME</span><span class="v" id="appName">{{ containerAppName }}</span></div>
             <div class="kv"><span class="k">CONTAINER_APP_URL</span><span class="v" id="appUrl">{{ containerAppUrl }}</span></div>
           {% else %}
-            <p class="warn">.env not found. Run azdeploy.sh first.</p>
+            <p class="warn">Environment variables are not set. Run <code>python azdeploy.py</code> from the project root, then load the generated variables with <code>source .env</code> (Bash) or <code>. .\.env.ps1</code> (PowerShell) in the terminal used to start the dashboard. Restart the dashboard after loading them.</p>
           {% endif %}
         </div>
 

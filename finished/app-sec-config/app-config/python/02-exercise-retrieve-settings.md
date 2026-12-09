@@ -30,6 +30,7 @@ To complete the exercise, you need:
 - [Visual Studio Code](https://code.visualstudio.com/) on one of the [supported platforms](https://code.visualstudio.com/docs/supporting/requirements#_platforms).
 - [Python 3.12](https://www.python.org/downloads/) or greater.
 - The latest version of the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli).
+- **Optional:** The [Ruff extension for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff) for formatting and linting Python code.
 
 ## Download project starter files and deploy Azure App Configuration
 
@@ -45,11 +46,11 @@ In this section you download the starter files for the app and use a script to d
 
 1. Launch Visual Studio Code (VS Code) and select **File > Open Folder...** in the menu, then choose the folder containing the project files.
 
-1. The project contains deployment scripts for both Bash (*azdeploy.sh*) and PowerShell (*azdeploy.ps1*). Open the appropriate file for your environment and change the two values at the top of the script to meet your needs, then save your changes. **Note:** Do not change anything else in the script.
+1. Open *azdeploy.py* and change the **rg** and **location** values at the top of the script to meet your needs, then save your changes. The same Python deployment script works in Bash and PowerShell. **Note:** Do not change anything else in the script.
 
-    ```
-    "<your-resource-group-name>" # Resource Group name
-    "<your-azure-region>" # Azure region for the resources
+    ```python
+    rg = "<your-resource-group-name>"  # Resource Group name
+    location = "<your-azure-region>"   # Azure region for the resources
     ```
 
 1. In the menu bar select **Terminal > New Terminal** to open a terminal window in VS Code.
@@ -67,16 +68,10 @@ In this section you download the starter files for the app and use a script to d
     az provider register --namespace Microsoft.KeyVault
     ```
 
-1. Run the appropriate command in the terminal to launch the script.
+1. Run the following command to start the deployment script. The script provides a numbered menu for provisioning the exercise resources.
 
-    **Bash**
-    ```bash
-    bash azdeploy.sh
     ```
-
-    **PowerShell**
-    ```powershell
-    ./azdeploy.ps1
+    python azdeploy.py
     ```
 
 1. When the script is running, enter **1** to launch the **1. Create App Configuration** option.
@@ -87,15 +82,15 @@ In this section you download the starter files for the app and use a script to d
 
 1. Enter **3** to run the **3. Assign roles** option. This assigns the App Configuration Data Owner role and the Key Vault Secrets Officer role to your account so you can read, create, and update settings and secrets using Microsoft Entra authentication.
 
-1. Enter **4** to run the **4. Store settings** option. This stores configuration settings in the App Configuration store including default (unlabeled) values and Production-labeled overrides for environment-specific settings. It also stores a secret in Key Vault and creates a Key Vault reference in App Configuration that points to the secret. Finally, it creates a sentinel key used for dynamic refresh.
+1. Enter **4** to run the **4. Store sample settings** option. This stores configuration settings in the App Configuration store including default (unlabeled) values and Production-labeled overrides for environment-specific settings. It also stores a secret in Key Vault and creates a Key Vault reference in App Configuration that points to the secret. Finally, it creates a sentinel key used for dynamic refresh.
 
 1. Enter **5** to run the **5. Check deployment status** option. Verify the App Configuration store and Key Vault both show **Succeeded**, the roles are assigned, and the settings are stored before continuing. If resources are still provisioning, wait a moment and try again.
 
-1. Enter **6** to run the **6. Retrieve connection info** option. This creates the environment variable file with the App Configuration endpoint URL needed by the app.
+1. Enter **6** to run the **6. Retrieve connection info** option. This creates the *.env* and *.env.ps1* files with the App Configuration endpoint URL needed by the app.
 
 1. Enter **7** to exit the deployment script.
 
-1. Run the appropriate command to load the environment variables into your terminal session from the file created in a previous step.
+1. Run the following command to load the environment variables into your terminal session. Use the file generated for your shell in the previous step.
 
     **Bash**
     ```bash
@@ -115,7 +110,7 @@ In this section you add code to the *appconfig_functions.py* file to complete th
 
 1. Open the *client/appconfig_functions.py* file to begin adding code.
 
->**Note:** The code blocks you add to the application should align with the comment for that section of the code.
+> **Tip:** To maintain proper code indentation, paste the code flush with the left margin (column 1), select all of the pasted lines, and press **Tab** to align the block with the **BEGIN / END** markers. Press **Shift+Tab** to outdent if needed.
 
 ### Add code to load settings
 
@@ -353,7 +348,7 @@ If you encounter issues while completing this exercise, try the following troubl
 
 **Check settings**
 - Run the deployment script's **Check deployment status** option to verify the settings were stored successfully.
-- If settings are missing, run the **Store settings** option again.
+- If settings are missing, run the **Store sample settings** option again.
 
 **Check code completeness and indentation**
 - Ensure all code blocks were added to the correct sections in *appconfig_functions.py* between the appropriate BEGIN/END comment markers.
